@@ -2,10 +2,12 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Download } from "lucide-react";
 import { m } from "#/paraglide/messages";
+import { getLocale } from "#/paraglide/runtime";
 import Container from "#/components/shared/Container";
 import PageHeader from "#/components/shared/PageHeader";
 import { useLatestRelease } from "#/hooks/use-latest-version";
 import { githubDownloadHref } from "#/lib/download-assets";
+import { createSeoHead, localizedPageSeo } from "#/lib/seo";
 
 type OS = "windows" | "macos" | "linux";
 
@@ -88,12 +90,7 @@ export function detectOS(): OS | null {
 }
 
 export const Route = createFileRoute("/downloads")({
-  head: () => ({
-    meta: [
-      { title: m.page_downloads_title() },
-      { name: "description", content: m.page_downloads_desc() },
-    ],
-  }),
+  head: () => createSeoHead(localizedPageSeo("downloads", getLocale())),
   component: DownloadsPage,
 });
 

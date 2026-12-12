@@ -14,7 +14,12 @@ export const Route = createFileRoute("/signup")({
     const user = await getSession();
     if (user) throw { redirect: { to: "/dashboard" } };
   },
-  head: () => ({ meta: [{ title: m.page_signup_title() }] }),
+  head: () => ({
+    meta: [
+      { title: m.page_signup_title() },
+      { name: "robots", content: "noindex, nofollow" },
+    ],
+  }),
   component: SignupPage,
 });
 

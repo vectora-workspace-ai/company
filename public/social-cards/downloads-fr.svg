@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#080d18"/><stop offset="1" stop-color="#111b2c"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#34d399" stop-opacity=".25"/><stop offset="1" stop-color="#34d399" stop-opacity="0"/></radialGradient>
+    <style>.title{fill:#f8fafc;font:700 46px Arial,sans-serif}.description{fill:#aebbd0;font:400 21px Arial,sans-serif}.brand{fill:#f8fafc;font:700 22px Arial,sans-serif;letter-spacing:1px}.locale{fill:#34d399;font:700 15px Arial,sans-serif;letter-spacing:2px}</style>
+  </defs>
+  <title id="title">Téléchargements | Vectora</title><desc id="description">Téléchargez Vectora Desktop pour votre système.</desc>
+  <rect width="1200" height="630" fill="url(#background)"/><ellipse cx="850" cy="300" rx="400" ry="360" fill="url(#glow)"/>
+  <circle cx="91" cy="73" r="26" fill="#34d399"/><path d="M78 73c9-8 19-10 27-8-4 5-9 8-16 9 7 1 12 4 16 9-10 2-19-2-27-10zm4-3c3-3 7-5 12-6m-11 15c4 3 8 5 13 5" fill="none" stroke="#08111f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="132" y="81" class="brand">VECTORA</text><text x="1134" y="79" text-anchor="end" class="locale">FRANÇAIS</text>
+  <text x="68" y="230" class="title">Téléchargements</text><text x="72" y="435" class="description">Téléchargez Vectora Desktop pour votre système.</text><g transform="translate(95 0)" fill="none" stroke="#34d399" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity=".9"><path d="M835 185v170m-65-65 65 65 65-65M715 365v55h240v-55"/><circle cx="835" cy="290" r="150"/></g>
+  <path d="M68 565h1064" stroke="#26364e"/><text x="72" y="600" fill="#8090a8" font-family="Arial,sans-serif" font-size="18">vectora.company</text>
+  <text x="1128" y="600" text-anchor="end" fill="#8090a8" font-family="Arial,sans-serif" font-size="16">DOWNLOADS</text>
+</svg>

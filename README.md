@@ -48,6 +48,20 @@ pnpm run build
 pre-commit run --all-files
 ```
 
+## SEO e prévias sociais
+
+As páginas públicas usam metadados localizados em sete idiomas, URLs canônicas,
+alternates `hreflang`, dados estruturados JSON-LD, sitemap e `robots.txt`. Cada
+rota pública e idioma tem um card social próprio em
+`public/social-cards/{pagina}-{idioma}.png`; o mesmo card é usado em Open Graph e
+Twitter. Os SVGs são fontes editáveis desses arquivos. Após alterar as mensagens
+de SEO ou o conjunto de páginas, gere os cards com `pnpm seo:assets` (requer
+`rsvg-convert`) e valide as rotas com `pnpm test` e `pnpm build`.
+
+O sitemap em `/sitemap.xml` e os cards correspondem às páginas públicas
+registradas em `src/lib/seo.ts`. Páginas autenticadas e endpoints privados não
+entram no sitemap e são sinalizados para não indexação.
+
 O workflow `Company` valida cada PR e, após merge em `master` ou `main`, publica na Vercel pelo alvo de produção SCons. O deploy exige `VERCEL_TOKEN` no Environment `Production`.
 
 ## Deploy e versões
