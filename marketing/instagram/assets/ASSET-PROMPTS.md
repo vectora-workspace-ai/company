@@ -1,0 +1,13 @@
+# Assets ilustrados da campanha
+
+Origem de todos os arquivos: geração de imagem por IA para esta campanha, em 13/12/2026. Os PNGs foram mantidos em alta resolução, com transparência real e sem retoque para simular interface. Direção comum: ilustração editorial pintada em guache e lápis de cor, textura de papel, luz natural, paleta marinho/creme/azul suave/sálvia e um acento discreto; composição tátil e cotidiana, sem futurismo, texto, logotipos ou tela falsa.
+
+| Arquivo                | Assunto e uso                         | Prompt de produção (síntese)                                                                                                                                                                                           |
+| ---------------------- | ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `01-workspace.png`     | Mesa de trabalho, post 1              | Mesa de criação com caderno aberto de estudos abstratos, luminária articulada, livros, planta, lápis, caneca e laptop fechado. Still life editorial feito à mão, luz natural e respiro transparente.                   |
+| `03-project-tools.png` | Pastas, teclado e rascunhos, post 3   | Pastas e folhas de projeto, teclado compacto, fotos de referência presas por clipes, lápis e diagrama de formas e setas sem texto; guache e lápis de cor, silhueta clara e fundo transparente.                         |
+| `05-providers.png`     | Conexões local e remota, post 5       | Laptop fechado, cabo enrolado, caderno e cartões simples com símbolos de casa e nuvem; representar escolhas de conexão com objetos, sem UI, em still life pintado e transparente.                                      |
+| `07-open-source.png`   | Caderno de projeto, post 7            | Caderno aberto com diagramas abstratos, cartões e rascunhos, planta, caneca e lápis; arte editorial tátil e sem palavras, com fundo transparente.                                                                      |
+| `10-share-project.png` | Colegas mostrando um projeto, post 10 | Duas pessoas conversam naturalmente à mesa, uma apresenta páginas de estudos e a outra acompanha com um caderno; materiais e laptop fechado, sem pose corporativa, controles de jogo, UI ou texto, fundo transparente. |
+
+Os prompts completos podem ser ajustados no gerador para refazer cada arte; as sínteses acima registram o tema, a composição e os limites usados nesta geração. Os arquivos-fonte completos estão em `marketing/instagram/assets/` e são reutilizados pelos banners em `marketing/instagram/banners/`.
