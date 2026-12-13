@@ -5,6 +5,8 @@ from __future__ import annotations
 
 import base64
 import html
+import shutil
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -288,15 +290,74 @@ def banner(post: dict, locale: str) -> str:
 </svg>'''
 
 
+def renderable_svg(svg: str) -> str:
+    """Inline linked PNGs only for raster export; keep editable SVGs portable."""
+    for folder, relative in ((ASSETS, "../assets"), (SCREENSHOTS, "../screenshots")):
+        for image_path in folder.glob("*.png"):
+            uri = "data:image/png;base64," + base64.b64encode(
+                image_path.read_bytes()
+            ).decode("ascii")
+            linked_path = f"{relative}/{image_path.name}"
+            svg = svg.replace(f'href="{linked_path}"', f'href="{uri}"')
+            svg = svg.replace(f'xlink:href="{linked_path}"', f'xlink:href="{uri}"')
+    return svg
+
+
+def render_exports(svg: str, target: Path, renderer: str, ffmpeg: str) -> None:
+    png_path = target.with_suffix(".png")
+    webp_path = target.with_suffix(".webp")
+    subprocess.run(
+        [
+            renderer,
+            "--format=png",
+            f"--width={WIDTH}",
+            f"--height={HEIGHT}",
+            f"--output={png_path}",
+            "-",
+        ],
+        input=renderable_svg(svg),
+        text=True,
+        check=True,
+    )
+    subprocess.run(
+        [
+            ffmpeg,
+            "-hide_banner",
+            "-loglevel",
+            "error",
+            "-y",
+            "-i",
+            str(png_path),
+            "-c:v",
+            "libwebp",
+            "-quality",
+            "92",
+            str(webp_path),
+        ],
+        check=True,
+    )
+
+
 def main() -> None:
+    renderer = shutil.which("rsvg-convert")
+    if renderer is None:
+        raise RuntimeError("rsvg-convert is required to export PNG campaign banners")
+    ffmpeg = shutil.which("ffmpeg")
+    if ffmpeg is None:
+        raise RuntimeError(
+            "ffmpeg with libwebp is required to export WebP campaign banners"
+        )
     OUTPUT.mkdir(parents=True, exist_ok=True)
     ASSETS.mkdir(parents=True, exist_ok=True)
     SCREENSHOTS.mkdir(parents=True, exist_ok=True)
     for post in POSTS:
         for locale in ("pt", "en"):
             target = OUTPUT / f"{post['id']}-{locale}.svg"
-            target.write_text(banner(post, locale), encoding="utf-8")
-    print(f"Generated {len(POSTS) * 2} SVG banners in {OUTPUT}")
+            svg = banner(post, locale)
+            target.write_text(svg + "\n", encoding="utf-8")
+            render_exports(svg, target, renderer, ffmpeg)
+    count = len(POSTS) * 2
+    print(f"Generated {count} SVG, PNG, and WebP banners in {OUTPUT}")
 
 
 if __name__ == "__main__":

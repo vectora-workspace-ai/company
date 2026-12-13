@@ -4,16 +4,16 @@ Fontes editáveis de dez posts verticais, cada um localizado para português e i
 
 ## Estrutura
 
-- `banners/`: 20 SVGs prontos para revisão e exportação, com nomes `{post}-{pt|en}.svg`.
+- `banners/`: 20 SVGs editáveis e suas prévias PNG e WebP, com nomes `{post}-{pt|en}.{svg,png,webp}`.
 - `assets/`: cinco ilustrações PNG geradas por IA, com transparência, usadas nos posts 1, 3, 5, 7 e 10.
 - `screenshots/`: slots para recortes reais do Vectora usados nos posts 2, 4, 6, 8 e 9.
-- `generate_banners.py`: fonte dos SVGs; executar com `python marketing/instagram/generate_banners.py` a partir da raiz.
+- `generate_banners.py`: gera SVG, PNG e WebP; executar com `python marketing/instagram/generate_banners.py` a partir da raiz. Requer `rsvg-convert` e `ffmpeg` com `libwebp`.
 
 ## Inserir capturas reais
 
 Cada banner de captura já contém uma máscara irregular em SVG e referencia um arquivo com o mesmo nome no diretório `screenshots/`, por exemplo `screenshots/02-agent-task-pt.png`. Adicione ali um recorte real, higienizado e sem dados sensíveis. O SVG aplica `preserveAspectRatio="xMidYMid slice"` e a máscara desenhada no próprio banner. O texto de espaço reservado fica atrás da captura e desaparece quando a imagem é adicionada. Não recrie a interface nem altere a captura para sugerir capacidades que não foram mostradas pelo produto.
 
-Depois de adicionar ou trocar capturas, execute o gerador novamente se editar os dados dos posts; os arquivos SVG não precisam de conversão para continuarem editáveis. Para exportar um banner individual para PNG, use um renderizador ou navegador que carregue referências relativas a PNG. Mantenha as pastas `assets/` e `screenshots/` junto de `banners/`; `rsvg-convert` nesta máquina ignorou essas imagens externas e não deve ser usado para exportar estes banners sem antes incorporar as imagens ao SVG.
+Depois de adicionar ou trocar capturas, execute `python marketing/instagram/generate_banners.py` novamente. O gerador mantém as fontes SVG com referências relativas e incorpora temporariamente os PNGs ligados durante a conversão; `rsvg-convert` produz PNGs de 1080 × 1350 e `ffmpeg` converte cada resultado para WebP. Assim, os SVGs continuam editáveis, e os arquivos raster ficam prontos para visualização e publicação. Mantenha as pastas `assets/` e `screenshots/` junto de `banners/`.
 
 ## Direção visual e autoria
 

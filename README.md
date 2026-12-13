@@ -74,7 +74,7 @@ Materiais visuais da marca, banners e ilustrações devem seguir o guia de
 logo oficial, distingue campanhas dos cards de SEO e documenta o uso de capturas
 reais do produto. As peças localizadas da campanha de Instagram e LinkedIn estão
 em [marketing/instagram](marketing/instagram/README.md), com fontes SVG 4:5,
-assets PNG originais e slots para capturas reais.
+exports PNG/WebP, assets PNG originais e slots para capturas reais.
 
 O workflow `Company` valida cada PR e, após merge em `master` ou `main`, publica na Vercel pelo alvo de produção SCons. O deploy exige `VERCEL_TOKEN` no Environment `Production`.
 
