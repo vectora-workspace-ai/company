@@ -1,5 +1,7 @@
 import { SEO_LOCALES, SEO_PAGES, localizedPageUrl } from "#/lib/seo";
 
+const LAST_MODIFIED = new Date().toISOString().slice(0, 10);
+
 function escapeXml(value: string) {
   return value
     .replaceAll("&", "&amp;")
@@ -16,7 +18,7 @@ export function buildSitemap() {
       ).join("");
       const defaultAlternate = `\n      <xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(localizedPageUrl(page.path, "pt"))}"/>`;
 
-      return `\n  <url>\n    <loc>${escapeXml(localizedPageUrl(page.path, locale))}</loc>${alternates}${defaultAlternate}\n    <changefreq>${page.changefreq}</changefreq>\n    <priority>${page.priority}</priority>\n  </url>`;
+      return `\n  <url>\n    <loc>${escapeXml(localizedPageUrl(page.path, locale))}</loc>${alternates}${defaultAlternate}\n    <lastmod>${LAST_MODIFIED}</lastmod>\n    <changefreq>${page.changefreq}</changefreq>\n    <priority>${page.priority}</priority>\n  </url>`;
     }),
   ).join("");
 

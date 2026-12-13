@@ -2,13 +2,12 @@
   <defs>
     <linearGradient id="background" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#080d18"/><stop offset="1" stop-color="#111b2c"/></linearGradient>
     <radialGradient id="glow"><stop stop-color="#45adff" stop-opacity=".25"/><stop offset="1" stop-color="#45adff" stop-opacity="0"/></radialGradient>
-    <style>.title{fill:#f8fafc;font:700 40px Arial,sans-serif}.description{fill:#aebbd0;font:400 21px Arial,sans-serif}.brand{fill:#f8fafc;font:700 22px Arial,sans-serif;letter-spacing:1px}</style>
+    <style>.title{fill:#f8fafc;font:700 36px Arial,sans-serif}.description{fill:#aebbd0;font:400 21px Arial,sans-serif}.brand{fill:#f8fafc;font:700 22px Arial,sans-serif;letter-spacing:1px}</style>
   </defs>
-  <title id="title">Vectora — Самостоятельно размещаемое рабочее пространство с ИИ | Vectora</title><desc id="description">Самостоятельно размещаемое рабочее пространство для разработки с ИИ: агент, код, терминал, Git, браузер и знания проекта в одной среде. Выбирайте локальных или удалённых провайдеров; направление данных зависит от настроек.</desc>
+  <title id="title">Vectora — ИИ для разработки | Vectora</title><desc id="description">Самостоятельное пространство для разработки с ИИ: агент, код, терминал, Git, браузер и контекст проекта. Выбирайте провайдеров и управляйте данными.</desc>
   <rect width="1200" height="630" fill="url(#background)"/><ellipse cx="850" cy="300" rx="400" ry="360" fill="url(#glow)"/>
   <image href="art/vectora-mark.png" x="64" y="46" width="54" height="54"/>
   <text x="132" y="81" class="brand">VECTORA</text>
-  <text x="68" y="230" class="title">Vectora —</text><text x="68" y="288" class="title">Самостоятельно</text><text x="68" y="346" class="title">размещаемое рабочее</text><text x="72" y="435" class="description">Самостоятельно размещаемое рабочее пространство</text><text x="72" y="466" class="description">для разработки с ИИ: агент, код, терминал, Git,</text><text x="72" y="497" class="description">браузер и знания проекта в одной среде.</text><image href="art/home.png" x="680" y="112" width="470" height="430" preserveAspectRatio="xMidYMid meet"/>
+  <text x="68" y="230" class="title">Vectora — ИИ для</text><text x="68" y="288" class="title">разработки</text><text x="72" y="341" class="description">Самостоятельное пространство для разработки с</text><text x="72" y="372" class="description">ИИ: агент, код, терминал, Git, браузер и контекст</text><text x="72" y="403" class="description">проекта. Выбирайте провайдеров и управляйте</text><text x="72" y="434" class="description">данными.</text><image href="art/home.png" x="680" y="112" width="470" height="430" preserveAspectRatio="xMidYMid meet"/>
   <path d="M68 565h1064" stroke="#26364e"/><text x="72" y="600" fill="#8090a8" font-family="Arial,sans-serif" font-size="18">vectora.company</text>
-  <text x="1128" y="600" text-anchor="end" fill="#8090a8" font-family="Arial,sans-serif" font-size="16">HOME</text>
 </svg>

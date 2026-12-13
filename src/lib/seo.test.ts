@@ -86,6 +86,8 @@ describe("localized SEO metadata", () => {
     expect(sitemap).toContain("https://vectora.company/en/downloads");
     expect(sitemap).toContain('hreflang="pt-BR"');
     expect(sitemap).toContain('hreflang="x-default"');
-    expect(sitemap).not.toContain("<lastmod>");
+    expect(
+      sitemap.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g),
+    ).toHaveLength(urlCount);
   });
 });

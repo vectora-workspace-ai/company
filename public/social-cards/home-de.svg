@@ -2,13 +2,12 @@
   <defs>
     <linearGradient id="background" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#080d18"/><stop offset="1" stop-color="#111b2c"/></linearGradient>
     <radialGradient id="glow"><stop stop-color="#45adff" stop-opacity=".25"/><stop offset="1" stop-color="#45adff" stop-opacity="0"/></radialGradient>
-    <style>.title{fill:#f8fafc;font:700 40px Arial,sans-serif}.description{fill:#aebbd0;font:400 21px Arial,sans-serif}.brand{fill:#f8fafc;font:700 22px Arial,sans-serif;letter-spacing:1px}</style>
+    <style>.title{fill:#f8fafc;font:700 36px Arial,sans-serif}.description{fill:#aebbd0;font:400 21px Arial,sans-serif}.brand{fill:#f8fafc;font:700 22px Arial,sans-serif;letter-spacing:1px}</style>
   </defs>
-  <title id="title">Vectora — Selbst gehosteter KI-Workspace | Vectora</title><desc id="description">Ein selbst gehosteter Workspace für KI-gestützte Entwicklung: Agent, Code, Terminal, Git, Browser und Projektwissen in einer Umgebung. Lokale oder entfernte Provider sind wählbar; Datenziele hängen von der Konfiguration ab.</desc>
+  <title id="title">Vectora — Selbst gehosteter KI-Workspace | Vectora</title><desc id="description">KI-Workspace für Entwicklung mit Agent, Code, Terminal, Git, Browser und Projektkontext. Wählen Sie Anbieter und kontrollieren Sie Ihre Daten.</desc>
   <rect width="1200" height="630" fill="url(#background)"/><ellipse cx="850" cy="300" rx="400" ry="360" fill="url(#glow)"/>
   <image href="art/vectora-mark.png" x="64" y="46" width="54" height="54"/>
   <text x="132" y="81" class="brand">VECTORA</text>
-  <text x="68" y="230" class="title">Vectora — Selbst</text><text x="68" y="288" class="title">gehosteter KI-</text><text x="68" y="346" class="title">Workspace</text><text x="72" y="435" class="description">Ein selbst gehosteter Workspace für KI-gestützte</text><text x="72" y="466" class="description">Entwicklung: Agent, Code, Terminal, Git, Browser</text><text x="72" y="497" class="description">und Projektwissen in einer Umgebung. Lokale oder</text><image href="art/home.png" x="680" y="112" width="470" height="430" preserveAspectRatio="xMidYMid meet"/>
+  <text x="68" y="230" class="title">Vectora — Selbst</text><text x="68" y="288" class="title">gehosteter</text><text x="68" y="346" class="title">KI-Workspace</text><text x="72" y="389" class="description">KI-Workspace für Entwicklung mit Agent, Code,</text><text x="72" y="420" class="description">Terminal, Git, Browser und Projektkontext. Wählen</text><text x="72" y="451" class="description">Sie Anbieter und kontrollieren Sie Ihre Daten.</text><image href="art/home.png" x="680" y="112" width="470" height="430" preserveAspectRatio="xMidYMid meet"/>
   <path d="M68 565h1064" stroke="#26364e"/><text x="72" y="600" fill="#8090a8" font-family="Arial,sans-serif" font-size="18">vectora.company</text>
-  <text x="1128" y="600" text-anchor="end" fill="#8090a8" font-family="Arial,sans-serif" font-size="16">HOME</text>
 </svg>
