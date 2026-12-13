@@ -1,8 +1,14 @@
 User-agent: *
 Allow: /
 
-# Páginas autenticadas — não indexar
+# Rotas privadas ou de fluxo de conta — não indexar
 Disallow: /dashboard/
 Disallow: /dashboard
+Disallow: /admin/
+Disallow: /admin
+Disallow: /api/
+Disallow: /login
+Disallow: /signup
+Disallow: /auth/
 
 Sitemap: https://vectora.company/sitemap.xml

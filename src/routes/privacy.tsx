@@ -1,16 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { getLocale } from "#/paraglide/runtime";
 import LegalPage from "#/components/shared/LegalPage";
+import { createSeoHead, localizedPageSeo } from "#/lib/seo";
 
 export const Route = createFileRoute("/privacy")({
-  head: () => ({
-    meta: [
-      { title: "Política de Privacidade — Vectora" },
-      {
-        property: "og:image",
-        content: `/api/og?title=${encodeURIComponent("Política de Privacidade")}&desc=${encodeURIComponent("Como a Vectora coleta, usa e protege seus dados. LGPD e GDPR compliant.")}`,
-      },
-    ],
-  }),
+  head: () => createSeoHead(localizedPageSeo("privacy", getLocale())),
   component: PrivacyPage,
 });
 

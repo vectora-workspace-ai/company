@@ -1,16 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { getLocale } from "#/paraglide/runtime";
 import LegalPage from "#/components/shared/LegalPage";
+import { createSeoHead, localizedPageSeo } from "#/lib/seo";
 
 export const Route = createFileRoute("/terms")({
-  head: () => ({
-    meta: [
-      { title: "Termos de Uso — Vectora" },
-      {
-        property: "og:image",
-        content: `/api/og?title=${encodeURIComponent("Termos de Uso")}&desc=${encodeURIComponent("Licença de uso, assinaturas, cancelamento e limitações da Vectora.")}`,
-      },
-    ],
-  }),
+  head: () => createSeoHead(localizedPageSeo("terms", getLocale())),
   component: TermsPage,
 });
 
