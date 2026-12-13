@@ -4,9 +4,9 @@
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import subprocess
-import textwrap
 from html import escape
 from pathlib import Path
 
@@ -28,8 +28,50 @@ PAGES = {
 }
 
 
-def _lines(value: str, width: int, count: int) -> list[str]:
-    return textwrap.wrap(value, width=width, break_long_words=True)[:count] or [""]
+def _estimated_width(value: str, font_size: int, *, bold: bool = False) -> float:
+    average = 0.72 if bold else 0.62
+    width = 0.0
+    for char in value:
+        factor = 0.55 if char in " il.,'`:;!|" else 1.35 if char in "MW@%" else 1
+        width += font_size * average * factor
+    return width
+
+
+def _lines(
+    value: str,
+    max_width: int,
+    count: int,
+    *,
+    font_size: int,
+    page: str,
+    locale: str,
+    field: str,
+    bold: bool = False,
+) -> list[str]:
+    lines: list[str] = []
+    current = ""
+    for word in re.findall(r"\S+", value):
+        candidate = f"{current} {word}".strip()
+        if current and _estimated_width(candidate, font_size, bold=bold) > max_width:
+            lines.append(current)
+            current = word
+        else:
+            current = candidate
+        if _estimated_width(current, font_size, bold=bold) > max_width:
+            raise ValueError(
+                f"SEO card {page} ({locale}): {field} has an unbreakable token "
+                f"wider than {max_width}px: {word!r}"
+            )
+    if current:
+        lines.append(current)
+    if not lines:
+        lines = [""]
+    if len(lines) > count:
+        raise ValueError(
+            f"SEO card {page} ({locale}): {field} needs {len(lines)} lines; "
+            f"the layout supports {count}; shorten the source copy or expand the layout"
+        )
+    return lines
 
 
 def _page_art(page: str) -> str:
@@ -41,15 +83,38 @@ def _page_art(page: str) -> str:
     )
 
 
-def card_svg(page: str, title: str, description: str, accent: str) -> str:
-    title_lines = _lines(title, 22, 3)
-    description_lines = _lines(description, 48, 3)
-    title_font_size = 40 if len(title_lines) == 3 else 46
+def card_svg(
+    page: str,
+    locale: str,
+    title: str,
+    description: str,
+    accent: str,
+) -> str:
+    title_font_size = 36
+    title_lines = _lines(
+        title,
+        580,
+        3,
+        font_size=title_font_size,
+        page=page,
+        locale=locale,
+        field="title",
+        bold=True,
+    )
+    description_lines = _lines(
+        description,
+        580,
+        4,
+        font_size=21,
+        page=page,
+        locale=locale,
+        field="description",
+    )
     title_text = "".join(
         f'<text x="68" y="{230 + index * 58}" class="title">{escape(line)}</text>'
         for index, line in enumerate(title_lines)
     )
-    description_y = max(435, 245 + len(title_lines) * 58)
+    description_y = 245 + len(title_lines) * 48
     description_text = "".join(
         f'<text x="72" y="{description_y + index * 31}" class="description">{escape(line)}</text>'
         for index, line in enumerate(description_lines)
@@ -66,7 +131,6 @@ def card_svg(page: str, title: str, description: str, accent: str) -> str:
   <text x="132" y="81" class="brand">VECTORA</text>
   {title_text}{description_text}{_page_art(page)}
   <path d="M68 565h1064" stroke="#26364e"/><text x="72" y="600" fill="#8090a8" font-family="Arial,sans-serif" font-size="18">vectora.company</text>
-  <text x="1128" y="600" text-anchor="end" fill="#8090a8" font-family="Arial,sans-serif" font-size="16">{page.upper()}</text>
 </svg>"""
 
 
@@ -106,7 +170,7 @@ def generate() -> int:
             svg_path = OUTPUT / f"{stem}.svg"
             png_path = OUTPUT / f"{stem}.png"
             svg_path.write_text(
-                card_svg(page, title, description, accent) + "\n",
+                card_svg(page, locale, title, description, accent) + "\n",
                 encoding="utf-8",
             )
             # The executable is resolved from PATH and all renderer flags are fixed.
