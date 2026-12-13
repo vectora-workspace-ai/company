@@ -13,6 +13,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 MESSAGES = ROOT / "messages"
 OUTPUT = ROOT / "public" / "social-cards"
+ART = OUTPUT / "art"
+BRAND_MARK = ROOT / "public" / "vectora.svg"
 LOCALES = ("pt", "en", "es", "fr", "it", "de", "ru")
 PAGES = {
     "home": ("page_home_title", "page_home_desc", "#45adff"),
@@ -30,23 +32,18 @@ def _lines(value: str, width: int, count: int) -> list[str]:
     return textwrap.wrap(value, width=width, break_long_words=True)[:count] or [""]
 
 
-def _page_art(page: str, accent: str) -> str:
-    art = {
-        "home": '<path d="M690 255h70l35 35-35 35h-70m210 0h-70l-35-35 35-35h70"/><circle cx="835" cy="290" r="95"/>',
-        "features": '<circle cx="835" cy="290" r="34"/><circle cx="710" cy="205" r="20"/><circle cx="960" cy="205" r="20"/><circle cx="710" cy="375" r="20"/><circle cx="960" cy="375" r="20"/><path d="m738 224 70 48m54 0 70-48m-194 132 70-48m54 0 70 48"/>',
-        "downloads": '<path d="M835 185v170m-65-65 65 65 65-65M715 365v55h240v-55"/><circle cx="835" cy="290" r="150"/>',
-        "faq": '<path d="M765 235a72 72 0 1 1 110 61c-25 16-40 32-40 59m0 44v4"/><circle cx="835" cy="290" r="150"/>',
-        "support": '<path d="M715 305v-35a120 120 0 0 1 240 0v35m-240 0h35v90h-35zm205 0h35v90h-35zm-170 90c20 40 55 60 105 60h35"/><circle cx="835" cy="290" r="150"/>',
-        "roadmap": '<path d="M710 380c65-5 52-160 125-160s52 115 125 115"/><circle cx="710" cy="380" r="20"/><circle cx="835" cy="220" r="20"/><circle cx="960" cy="335" r="20"/>',
-        "privacy": '<path d="m835 165 115 45v90c0 75-45 130-115 175-70-45-115-100-115-175v-90zm-55 135 38 38 75-82"/>',
-        "terms": '<path d="M760 165h115l65 65v215H760zm115 0v70h65m-140 45h100m-100 45h100m-100 45h75"/>',
-    }
-    return f'<g transform="translate(95 0)" fill="none" stroke="{accent}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity=".9">{art[page]}</g>'
+def _page_art(page: str) -> str:
+    if page not in PAGES:
+        raise ValueError(f"Unknown SEO page: {page}")
+    return (
+        f'<image href="art/{page}.png" x="680" y="112" width="470" '
+        'height="430" preserveAspectRatio="xMidYMid meet"/>'
+    )
 
 
 def card_svg(page: str, locale: str, title: str, description: str, accent: str) -> str:
-    title_lines = _lines(title, 27, 3)
-    description_lines = _lines(description, 57, 3)
+    title_lines = _lines(title, 22, 3)
+    description_lines = _lines(description, 48, 3)
     title_font_size = 40 if len(title_lines) == 3 else 46
     title_text = "".join(
         f'<text x="68" y="{230 + index * 58}" class="title">{escape(line)}</text>'
@@ -74,9 +71,9 @@ def card_svg(page: str, locale: str, title: str, description: str, accent: str) 
   </defs>
   <title id="title">{escape(title)} | Vectora</title><desc id="description">{escape(description)}</desc>
   <rect width="1200" height="630" fill="url(#background)"/><ellipse cx="850" cy="300" rx="400" ry="360" fill="url(#glow)"/>
-  <circle cx="91" cy="73" r="26" fill="{accent}"/><path d="M78 73c9-8 19-10 27-8-4 5-9 8-16 9 7 1 12 4 16 9-10 2-19-2-27-10zm4-3c3-3 7-5 12-6m-11 15c4 3 8 5 13 5" fill="none" stroke="#08111f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <image href="art/vectora-mark.png" x="64" y="46" width="54" height="54"/>
   <text x="132" y="81" class="brand">VECTORA</text><text x="1134" y="79" text-anchor="end" class="locale">{language_label}</text>
-  {title_text}{description_text}{_page_art(page, accent)}
+  {title_text}{description_text}{_page_art(page)}
   <path d="M68 565h1064" stroke="#26364e"/><text x="72" y="600" fill="#8090a8" font-family="Arial,sans-serif" font-size="18">vectora.company</text>
   <text x="1128" y="600" text-anchor="end" fill="#8090a8" font-family="Arial,sans-serif" font-size="16">{page.upper()}</text>
 </svg>"""
@@ -86,8 +83,28 @@ def generate() -> int:
     renderer = shutil.which("rsvg-convert")
     if renderer is None:
         raise RuntimeError("rsvg-convert is required to generate PNG social cards")
+    missing_art = [page for page in PAGES if not (ART / f"{page}.png").is_file()]
+    if missing_art:
+        raise FileNotFoundError(f"Missing generated SEO art: {', '.join(missing_art)}")
+    if not BRAND_MARK.is_file():
+        raise FileNotFoundError(f"Official Vectora mark not found: {BRAND_MARK}")
 
     OUTPUT.mkdir(parents=True, exist_ok=True)
+    ART.mkdir(parents=True, exist_ok=True)
+    subprocess.run(  # noqa: S603
+        [
+            renderer,
+            "-w",
+            "600",
+            "-h",
+            "600",
+            "-o",
+            str(ART / "vectora-mark.png"),
+            str(BRAND_MARK),
+        ],
+        check=True,
+        cwd=ROOT,
+    )
     count = 0
     for locale in LOCALES:
         messages = json.loads((MESSAGES / f"{locale}.json").read_text(encoding="utf-8"))

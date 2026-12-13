@@ -6,9 +6,9 @@
   </defs>
   <title id="title">FAQ — Vectora | Vectora</title><desc id="description">Preguntas frecuentes sobre Vectora.</desc>
   <rect width="1200" height="630" fill="url(#background)"/><ellipse cx="850" cy="300" rx="400" ry="360" fill="url(#glow)"/>
-  <circle cx="91" cy="73" r="26" fill="#fbbf24"/><path d="M78 73c9-8 19-10 27-8-4 5-9 8-16 9 7 1 12 4 16 9-10 2-19-2-27-10zm4-3c3-3 7-5 12-6m-11 15c4 3 8 5 13 5" fill="none" stroke="#08111f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <image href="art/vectora-mark.png" x="64" y="46" width="54" height="54"/>
   <text x="132" y="81" class="brand">VECTORA</text><text x="1134" y="79" text-anchor="end" class="locale">ESPAÑOL</text>
-  <text x="68" y="230" class="title">FAQ — Vectora</text><text x="72" y="435" class="description">Preguntas frecuentes sobre Vectora.</text><g transform="translate(95 0)" fill="none" stroke="#fbbf24" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity=".9"><path d="M765 235a72 72 0 1 1 110 61c-25 16-40 32-40 59m0 44v4"/><circle cx="835" cy="290" r="150"/></g>
+  <text x="68" y="230" class="title">FAQ — Vectora</text><text x="72" y="435" class="description">Preguntas frecuentes sobre Vectora.</text><image href="art/faq.png" x="680" y="112" width="470" height="430" preserveAspectRatio="xMidYMid meet"/>
   <path d="M68 565h1064" stroke="#26364e"/><text x="72" y="600" fill="#8090a8" font-family="Arial,sans-serif" font-size="18">vectora.company</text>
   <text x="1128" y="600" text-anchor="end" fill="#8090a8" font-family="Arial,sans-serif" font-size="16">FAQ</text>
 </svg>

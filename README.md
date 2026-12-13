@@ -56,7 +56,12 @@ rota pública e idioma tem um card social próprio em
 `public/social-cards/{pagina}-{idioma}.png`; o mesmo card é usado em Open Graph e
 Twitter. Os SVGs são fontes editáveis desses arquivos. Após alterar as mensagens
 de SEO ou o conjunto de páginas, gere os cards com `pnpm seo:assets` (requer
-`rsvg-convert`) e valide as rotas com `pnpm test` e `pnpm build`.
+`rsvg-convert`). Cada página usa uma ilustração PNG própria em
+`public/social-cards/art/`; a marca nos cards e nos dados estruturados vem do
+símbolo oficial `public/vectora.svg`. Mantenha as ilustrações sem texto ou
+logotipo para que o gerador possa combiná-las com o conteúdo de cada idioma.
+Após alterar as mensagens de SEO, as ilustrações ou o conjunto de páginas,
+gere os cards e valide as rotas com `pnpm test` e `pnpm build`.
 
 O sitemap em `/sitemap.xml` e os cards correspondem às páginas públicas
 registradas em `src/lib/seo.ts`. Páginas autenticadas e endpoints privados não

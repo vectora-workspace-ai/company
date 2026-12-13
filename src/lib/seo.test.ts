@@ -45,6 +45,18 @@ describe("localized SEO metadata", () => {
       expect(meta.find((item) => item.name === "twitter:card")?.content).toBe(
         "summary_large_image",
       );
+      const structuredData = JSON.parse(
+        String(
+          (head.scripts as { children?: string }[]).find((item) =>
+            item.children?.includes('"@type":"Organization"'),
+          )?.children,
+        ),
+      ) as { "@graph": { "@type": string; logo?: string }[] };
+      expect(
+        structuredData["@graph"].find(
+          (item) => item["@type"] === "Organization",
+        )?.logo,
+      ).toBe("https://vectora.company/vectora.svg");
       expect(links).toContainEqual({
         rel: "canonical",
         href: localizedPageUrl("/features", locale),

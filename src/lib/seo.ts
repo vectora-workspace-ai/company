@@ -78,7 +78,7 @@ export function createSeoHead({
       "@id": `${SITE_ORIGIN}/#organization`,
       name: "Vectora Ltda.",
       url: SITE_ORIGIN,
-      logo: new URL("/Assistant-Icon.png", SITE_ORIGIN).toString(),
+      logo: new URL("/vectora.svg", SITE_ORIGIN).toString(),
     },
     {
       "@type": "WebSite",

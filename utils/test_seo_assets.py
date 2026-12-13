@@ -18,6 +18,20 @@ def test_card_svg_contains_page_and_localized_metadata() -> None:
     assert "Dúvidas &amp; respostas" in svg
     assert "Ajuda para o Vectora." in svg
     assert "FAQ" in svg
+    assert 'href="art/vectora-mark.png"' in svg
+    assert 'href="art/faq.png"' in svg
+    assert '<circle cx="91"' not in svg
+
+
+def test_generator_requires_one_generated_illustration_per_page() -> None:
+    for page in SEO_ASSETS.PAGES:
+        assert f'href="art/{page}.png"' in SEO_ASSETS._page_art(page)
+
+
+def test_generated_page_art_and_official_brand_source_are_shipped() -> None:
+    assert SEO_ASSETS.BRAND_MARK.is_file()
+    for page in SEO_ASSETS.PAGES:
+        assert (SEO_ASSETS.ART / f"{page}.png").is_file()
 
 
 def test_every_public_page_has_all_locales_and_translated_copy() -> None:
