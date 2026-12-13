@@ -3,23 +3,16 @@ import ReactMarkdown from "react-markdown";
 import rehypeSanitize from "rehype-sanitize";
 import remarkGfm from "remark-gfm";
 import { m } from "#/paraglide/messages";
+import { getLocale } from "#/paraglide/runtime";
 import Container from "#/components/shared/Container";
 import PageHeader from "#/components/shared/PageHeader";
 import roadmap from "#/content/vectora-roadmap.md?raw";
 import changelog from "#/content/vectora-latest-changelog.md?raw";
 import release from "#/content/vectora-version.json";
+import { createSeoHead, localizedPageSeo } from "#/lib/seo";
 
 export const Route = createFileRoute("/roadmap")({
-  head: () => ({
-    meta: [
-      { title: m.page_roadmap_title() },
-      { name: "description", content: m.page_roadmap_desc() },
-      {
-        property: "og:image",
-        content: `/api/og?title=${encodeURIComponent(m.page_roadmap_title())}&desc=${encodeURIComponent(m.page_roadmap_desc())}`,
-      },
-    ],
-  }),
+  head: () => createSeoHead(localizedPageSeo("roadmap", getLocale())),
   component: RoadmapPage,
 });
 

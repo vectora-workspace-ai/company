@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#080d18"/><stop offset="1" stop-color="#111b2c"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#f97316" stop-opacity=".25"/><stop offset="1" stop-color="#f97316" stop-opacity="0"/></radialGradient>
+    <style>.title{fill:#f8fafc;font:700 40px Arial,sans-serif}.description{fill:#aebbd0;font:400 21px Arial,sans-serif}.brand{fill:#f8fafc;font:700 22px Arial,sans-serif;letter-spacing:1px}.locale{fill:#f97316;font:700 15px Arial,sans-serif;letter-spacing:2px}</style>
+  </defs>
+  <title id="title">Conditions d’utilisation — Vectora | Vectora</title><desc id="description">Consultez les conditions de licence, d’abonnement, de paiement, de résiliation et de disponibilité de Vectora.</desc>
+  <rect width="1200" height="630" fill="url(#background)"/><ellipse cx="850" cy="300" rx="400" ry="360" fill="url(#glow)"/>
+  <image href="art/vectora-mark.png" x="64" y="46" width="54" height="54"/>
+  <text x="132" y="81" class="brand">VECTORA</text><text x="1134" y="79" text-anchor="end" class="locale">FRANÇAIS</text>
+  <text x="68" y="230" class="title">Conditions</text><text x="68" y="288" class="title">d’utilisation —</text><text x="68" y="346" class="title">Vectora</text><text x="72" y="435" class="description">Consultez les conditions de licence,</text><text x="72" y="466" class="description">d’abonnement, de paiement, de résiliation et de</text><text x="72" y="497" class="description">disponibilité de Vectora.</text><image href="art/terms.png" x="680" y="112" width="470" height="430" preserveAspectRatio="xMidYMid meet"/>
+  <path d="M68 565h1064" stroke="#26364e"/><text x="72" y="600" fill="#8090a8" font-family="Arial,sans-serif" font-size="18">vectora.company</text>
+  <text x="1128" y="600" text-anchor="end" fill="#8090a8" font-family="Arial,sans-serif" font-size="16">TERMS</text>
+</svg>

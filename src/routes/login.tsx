@@ -16,7 +16,12 @@ export const Route = createFileRoute("/login")({
     const user = await getSession();
     if (user) throw { redirect: { to: "/dashboard" } };
   },
-  head: () => ({ meta: [{ title: m.page_login_title() }] }),
+  head: () => ({
+    meta: [
+      { title: m.page_login_title() },
+      { name: "robots", content: "noindex, nofollow" },
+    ],
+  }),
   component: LoginPage,
 });
 

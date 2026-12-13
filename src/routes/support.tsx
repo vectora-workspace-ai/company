@@ -1,44 +1,31 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { m } from "#/paraglide/messages";
+import { getLocale } from "#/paraglide/runtime";
 import { Mail, BookOpen, Users, MessageCircle, FileText } from "lucide-react";
 import Container from "#/components/shared/Container";
 import PageHeader from "#/components/shared/PageHeader";
 import { getDocsUrl } from "#/lib/docs-url";
+import { createSeoHead, localizedPageSeo, localizedPageUrl } from "#/lib/seo";
 
 export const Route = createFileRoute("/support")({
-  head: () => ({
-    meta: [
-      { title: m.page_support_title() },
-      {
-        property: "og:image",
-        content: `/api/og?title=${encodeURIComponent(m.page_support_title())}&desc=${encodeURIComponent("Email, issues no GitHub e documentação. Suporte rápido para seu Vectora.")}`,
-      },
-    ],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
+  head: () => {
+    const seo = localizedPageSeo("support", getLocale());
+    return createSeoHead({
+      ...seo,
+      additionalStructuredData: [
+        {
           "@type": "ContactPage",
-          name: "Suporte — Vectora",
-          url: "https://vectora.company/support",
-          contactPoint: [
-            {
-              "@type": "ContactPoint",
-              email: "support@vectora.company",
-              contactType: "customer support",
-            },
-            {
-              "@type": "ContactPoint",
-              telephone: "+55-35-91017-9164",
-              contactType: "technical support",
-              contactOption: "WhatsApp",
-            },
-          ],
-        }),
-      },
-    ],
-  }),
+          name: seo.title,
+          url: localizedPageUrl("/support", seo.locale),
+          contactPoint: {
+            "@type": "ContactPoint",
+            email: "support@vectora.company",
+            contactType: "customer support",
+          },
+        },
+      ],
+    });
+  },
   component: SupportPage,
 });
 

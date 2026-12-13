@@ -1,9 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { m } from "#/paraglide/messages";
+import { getLocale } from "#/paraglide/runtime";
 import FaqAccordion from "#/components/shared/FaqAccordion";
 import Container from "#/components/shared/Container";
 import PageHeader from "#/components/shared/PageHeader";
+import { createSeoHead, localizedPageSeo } from "#/lib/seo";
 
 function getFaqData() {
   return {
@@ -72,20 +74,11 @@ function getFaqData() {
 }
 
 export const Route = createFileRoute("/faq")({
-  head: () => ({
-    meta: [
-      { title: m.page_faq_title() },
-      { name: "description", content: m.page_faq_desc() },
-      {
-        property: "og:image",
-        content: `/api/og?title=${encodeURIComponent(m.page_faq_title())}&desc=${encodeURIComponent(m.page_faq_desc())}`,
-      },
-    ],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
+  head: () =>
+    createSeoHead({
+      ...localizedPageSeo("faq", getLocale()),
+      additionalStructuredData: [
+        {
           "@type": "FAQPage",
           mainEntity: Object.values(getFaqData())
             .flat()
@@ -94,10 +87,9 @@ export const Route = createFileRoute("/faq")({
               name: item.question,
               acceptedAnswer: { "@type": "Answer", text: item.answer },
             })),
-        }),
-      },
-    ],
-  }),
+        },
+      ],
+    }),
   component: FaqPage,
 });
 

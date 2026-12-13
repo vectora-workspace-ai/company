@@ -12,7 +12,12 @@ const SearchSchema = z.object({ state: z.string().min(1) });
 
 export const Route = createFileRoute("/auth/device")({
   validateSearch: SearchSchema,
-  head: () => ({ meta: [{ title: m.auth_device_title() }] }),
+  head: () => ({
+    meta: [
+      { title: m.auth_device_title() },
+      { name: "robots", content: "noindex, nofollow" },
+    ],
+  }),
   component: DevicePage,
 });
 

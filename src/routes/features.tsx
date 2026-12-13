@@ -27,6 +27,8 @@ import {
   Workflow,
 } from "lucide-react";
 import { m } from "#/paraglide/messages";
+import { getLocale } from "#/paraglide/runtime";
+import { createSeoHead, localizedPageSeo } from "#/lib/seo";
 import Container from "#/components/shared/Container";
 import PageHeader from "#/components/shared/PageHeader";
 import FeaturesAccordion, {
@@ -279,16 +281,7 @@ export function getFeatureCategories(): Category[] {
 }
 
 export const Route = createFileRoute("/features")({
-  head: () => ({
-    meta: [
-      { title: m.page_features_title() },
-      { name: "description", content: m.page_features_desc() },
-      {
-        property: "og:image",
-        content: `/api/og?title=${encodeURIComponent(m.page_features_title())}&desc=${encodeURIComponent(m.page_features_desc())}`,
-      },
-    ],
-  }),
+  head: () => createSeoHead(localizedPageSeo("features", getLocale())),
   component: FeaturesPage,
 });
 
