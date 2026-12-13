@@ -11,7 +11,7 @@ SPEC.loader.exec_module(SEO_ASSETS)
 
 def test_card_svg_contains_page_and_localized_metadata() -> None:
     svg = SEO_ASSETS.card_svg(
-        "faq", "pt", "Dúvidas & respostas", "Ajuda para o Vectora.", "#fbbf24"
+        "faq", "Dúvidas & respostas", "Ajuda para o Vectora.", "#fbbf24"
     )
 
     assert 'width="1200" height="630"' in svg
@@ -21,6 +21,8 @@ def test_card_svg_contains_page_and_localized_metadata() -> None:
     assert 'href="art/vectora-mark.png"' in svg
     assert 'href="art/faq.png"' in svg
     assert '<circle cx="91"' not in svg
+    assert 'class="locale"' not in svg
+    assert "PORTUGUÊS" not in svg
 
 
 def test_generator_requires_one_generated_illustration_per_page() -> None:

@@ -41,7 +41,7 @@ def _page_art(page: str) -> str:
     )
 
 
-def card_svg(page: str, locale: str, title: str, description: str, accent: str) -> str:
+def card_svg(page: str, title: str, description: str, accent: str) -> str:
     title_lines = _lines(title, 22, 3)
     description_lines = _lines(description, 48, 3)
     title_font_size = 40 if len(title_lines) == 3 else 46
@@ -54,25 +54,16 @@ def card_svg(page: str, locale: str, title: str, description: str, accent: str) 
         f'<text x="72" y="{description_y + index * 31}" class="description">{escape(line)}</text>'
         for index, line in enumerate(description_lines)
     )
-    language_label = {
-        "pt": "PORTUGUÊS",
-        "en": "ENGLISH",
-        "es": "ESPAÑOL",
-        "fr": "FRANÇAIS",
-        "it": "ITALIANO",
-        "de": "DEUTSCH",
-        "ru": "РУССКИЙ",
-    }[locale]
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
   <defs>
     <linearGradient id="background" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#080d18"/><stop offset="1" stop-color="#111b2c"/></linearGradient>
     <radialGradient id="glow"><stop stop-color="{accent}" stop-opacity=".25"/><stop offset="1" stop-color="{accent}" stop-opacity="0"/></radialGradient>
-    <style>.title{{fill:#f8fafc;font:700 {title_font_size}px Arial,sans-serif}}.description{{fill:#aebbd0;font:400 21px Arial,sans-serif}}.brand{{fill:#f8fafc;font:700 22px Arial,sans-serif;letter-spacing:1px}}.locale{{fill:{accent};font:700 15px Arial,sans-serif;letter-spacing:2px}}</style>
+    <style>.title{{fill:#f8fafc;font:700 {title_font_size}px Arial,sans-serif}}.description{{fill:#aebbd0;font:400 21px Arial,sans-serif}}.brand{{fill:#f8fafc;font:700 22px Arial,sans-serif;letter-spacing:1px}}</style>
   </defs>
   <title id="title">{escape(title)} | Vectora</title><desc id="description">{escape(description)}</desc>
   <rect width="1200" height="630" fill="url(#background)"/><ellipse cx="850" cy="300" rx="400" ry="360" fill="url(#glow)"/>
   <image href="art/vectora-mark.png" x="64" y="46" width="54" height="54"/>
-  <text x="132" y="81" class="brand">VECTORA</text><text x="1134" y="79" text-anchor="end" class="locale">{language_label}</text>
+  <text x="132" y="81" class="brand">VECTORA</text>
   {title_text}{description_text}{_page_art(page)}
   <path d="M68 565h1064" stroke="#26364e"/><text x="72" y="600" fill="#8090a8" font-family="Arial,sans-serif" font-size="18">vectora.company</text>
   <text x="1128" y="600" text-anchor="end" fill="#8090a8" font-family="Arial,sans-serif" font-size="16">{page.upper()}</text>
@@ -115,7 +106,7 @@ def generate() -> int:
             svg_path = OUTPUT / f"{stem}.svg"
             png_path = OUTPUT / f"{stem}.png"
             svg_path.write_text(
-                card_svg(page, locale, title, description, accent) + "\n",
+                card_svg(page, title, description, accent) + "\n",
                 encoding="utf-8",
             )
             # The executable is resolved from PATH and all renderer flags are fixed.
