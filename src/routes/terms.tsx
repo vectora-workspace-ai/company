@@ -13,7 +13,7 @@ function TermsPage() {
     <LegalPage title="Termos de Uso" lastUpdated="2026-07-08">
       <h2>1. Aceitação</h2>
       <p>
-        Ao criar uma conta ou usar o Vectora, você concorda com estes Termos de
+        Ao criar uma conta ou usar a Vectora, você concorda com estes Termos de
         Uso. Se não concordar, não use o serviço.
       </p>
 
@@ -28,7 +28,7 @@ function TermsPage() {
       <ul>
         <li>Manter a segurança do servidor e das credenciais de acesso</li>
         <li>
-          Não usar o Vectora para atividades ilegais ou que violem direitos de
+          Não usar a Vectora para atividades ilegais ou que violem direitos de
           terceiros
         </li>
         <li>Respeitar os limites de uso da API conforme a assinatura</li>
@@ -45,7 +45,7 @@ function TermsPage() {
 
       <h2>5. Limitação de responsabilidade</h2>
       <p>
-        O Vectora é fornecido "como está". Não nos responsabilizamos por perdas
+        A Vectora é fornecida "como está". Não nos responsabilizamos por perdas
         de dados, interrupções de serviço ou danos indiretos decorrentes do uso.
       </p>
 

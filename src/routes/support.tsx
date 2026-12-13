@@ -17,11 +17,19 @@ export const Route = createFileRoute("/support")({
           "@type": "ContactPage",
           name: seo.title,
           url: localizedPageUrl("/support", seo.locale),
-          contactPoint: {
-            "@type": "ContactPoint",
-            email: "support@vectora.company",
-            contactType: "customer support",
-          },
+          contactPoint: [
+            {
+              "@type": "ContactPoint",
+              email: "support@vectora.company",
+              contactType: "customer support",
+            },
+            {
+              "@type": "ContactPoint",
+              telephone: "+55-35-91017-9164",
+              contactType: "technical support",
+              contactOption: "WhatsApp",
+            },
+          ],
         },
       ],
     });
