@@ -4,6 +4,9 @@ Fontes editáveis de dez posts verticais, cada um localizado para português e i
 
 ## Estrutura
 
+- `campanha-instagram-linkedin.md`: plano, cenas e legendas dos dez posts em português e inglês.
+- `drafts/vectora-checkout/`: arquivos recebidos do antigo diretório `vectora/marketing`; ficam arquivados e não alimentam os banners ativos, pois os PNGs não seguem a direção de arte vigente.
+
 - `banners/`: 20 SVGs editáveis e suas prévias PNG e WebP, com nomes `{post}-{pt|en}.{svg,png,webp}`.
 - `assets/`: cinco ilustrações PNG geradas por IA, com transparência, usadas nos posts 1, 3, 5, 7 e 10.
 - `screenshots/`: slots para recortes reais do Vectora usados nos posts 2, 4, 6, 8 e 9.
