@@ -38,7 +38,8 @@ describe("GitHub release download links", () => {
   const release: LatestRelease = {
     version: "0.1.25",
     url: "https://github.com/vectora-workspace-ai/vectora/releases/tag/v0.1.25",
-    releases_url: "https://github.com/vectora-workspace-ai/vectora/releases/latest",
+    releases_url:
+      "https://github.com/vectora-workspace-ai/vectora/releases/latest",
     assets: [
       {
         name: "Vectora-0.1.25-win-x64.exe",

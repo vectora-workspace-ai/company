@@ -21,7 +21,8 @@ const fetchMock = vi.fn();
 const release = {
   version: "0.1.25",
   url: "https://github.com/vectora-workspace-ai/vectora/releases/tag/v0.1.25",
-  releases_url: "https://github.com/vectora-workspace-ai/vectora/releases/latest",
+  releases_url:
+    "https://github.com/vectora-workspace-ai/vectora/releases/latest",
   assets: [
     {
       name: "Vectora-0.1.25-linux-x86_64.AppImage",
