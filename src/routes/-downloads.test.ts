@@ -37,20 +37,21 @@ describe("detectOS", () => {
 describe("GitHub release download links", () => {
   const release: LatestRelease = {
     version: "0.1.25",
-    url: "https://github.com/vectora-company/vectora/releases/tag/v0.1.25",
-    releases_url: "https://github.com/vectora-company/vectora/releases/latest",
+    url: "https://github.com/vectora-workspace-ai/vectora/releases/tag/v0.1.25",
+    releases_url:
+      "https://github.com/vectora-workspace-ai/vectora/releases/latest",
     assets: [
       {
         name: "Vectora-0.1.25-win-x64.exe",
-        url: "https://github.com/vectora-company/vectora/releases/download/v0.1.25/Vectora-0.1.25-win-x64.exe",
+        url: "https://github.com/vectora-workspace-ai/vectora/releases/download/v0.1.25/Vectora-0.1.25-win-x64.exe",
       },
       {
         name: "Vectora-0.1.25-linux-x86_64.AppImage",
-        url: "https://github.com/vectora-company/vectora/releases/download/v0.1.25/Vectora-0.1.25-linux-x86_64.AppImage",
+        url: "https://github.com/vectora-workspace-ai/vectora/releases/download/v0.1.25/Vectora-0.1.25-linux-x86_64.AppImage",
       },
       {
         name: "Vectora-0.1.25-linux-aarch64.pacman",
-        url: "https://github.com/vectora-company/vectora/releases/download/v0.1.25/Vectora-0.1.25-linux-aarch64.pacman",
+        url: "https://github.com/vectora-workspace-ai/vectora/releases/download/v0.1.25/Vectora-0.1.25-linux-aarch64.pacman",
       },
     ],
   };
@@ -69,7 +70,7 @@ describe("GitHub release download links", () => {
 
   it("always returns a GitHub destination when metadata or an asset is missing", () => {
     const releasesPage =
-      "https://github.com/vectora-company/vectora/releases/latest";
+      "https://github.com/vectora-workspace-ai/vectora/releases/latest";
     expect(githubDownloadHref("mac", "arm64", "dmg", undefined)).toBe(
       releasesPage,
     );

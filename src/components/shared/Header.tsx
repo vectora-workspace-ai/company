@@ -87,7 +87,7 @@ export default function Header({ session }: { session: SessionUser | null }) {
         {/* ── Ações (direita) ── */}
         <div className="flex items-center gap-4">
           <a
-            href="https://github.com/vectora-company/vectora"
+            href="https://github.com/vectora-workspace-ai/vectora"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub Vectora"
@@ -225,7 +225,7 @@ export default function Header({ session }: { session: SessionUser | null }) {
               {m.nav_support()}
             </Link>
             <a
-              href="https://github.com/vectora-company/vectora"
+              href="https://github.com/vectora-workspace-ai/vectora"
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMobileOpen(false)}

@@ -53,7 +53,7 @@ describe("OpenSourceSection", () => {
       json: async () => ({
         tag_name: "v0.1.25",
         html_url:
-          "https://github.com/vectora-company/vectora/releases/tag/v0.1.25",
+          "https://github.com/vectora-workspace-ai/vectora/releases/tag/v0.1.25",
         assets: [],
       }),
     });
@@ -65,7 +65,7 @@ describe("OpenSourceSection", () => {
     });
     expect(link).toHaveAttribute(
       "href",
-      "https://github.com/vectora-company/vectora/releases/tag/v0.1.25",
+      "https://github.com/vectora-workspace-ai/vectora/releases/tag/v0.1.25",
     );
   });
 
@@ -77,7 +77,7 @@ describe("OpenSourceSection", () => {
     const link = await screen.findByRole("link", { name: "Explorar versões" });
     expect(link).toHaveAttribute(
       "href",
-      "https://github.com/vectora-company/vectora/releases/latest",
+      "https://github.com/vectora-workspace-ai/vectora/releases/latest",
     );
     expect(screen.queryByText(/0\.1\.24/)).not.toBeInTheDocument();
   });

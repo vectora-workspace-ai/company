@@ -20,12 +20,13 @@ function makeWrapper() {
 const fetchMock = vi.fn();
 const release = {
   version: "0.1.25",
-  url: "https://github.com/vectora-company/vectora/releases/tag/v0.1.25",
-  releases_url: "https://github.com/vectora-company/vectora/releases/latest",
+  url: "https://github.com/vectora-workspace-ai/vectora/releases/tag/v0.1.25",
+  releases_url:
+    "https://github.com/vectora-workspace-ai/vectora/releases/latest",
   assets: [
     {
       name: "Vectora-0.1.25-linux-x86_64.AppImage",
-      url: "https://github.com/vectora-company/vectora/releases/download/v0.1.25/Vectora-0.1.25-linux-x86_64.AppImage",
+      url: "https://github.com/vectora-workspace-ai/vectora/releases/download/v0.1.25/Vectora-0.1.25-linux-x86_64.AppImage",
     },
   ],
 };
@@ -56,7 +57,7 @@ describe("latest GitHub release hooks", () => {
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
     expect(result.current.data).toEqual(release);
     expect(fetchMock).toHaveBeenCalledWith(
-      "https://api.github.com/repos/vectora-company/vectora/releases/latest",
+      "https://api.github.com/repos/vectora-workspace-ai/vectora/releases/latest",
       {
         headers: {
           Accept: "application/vnd.github+json",
