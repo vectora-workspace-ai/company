@@ -11,9 +11,9 @@ export interface LatestRelease {
 }
 
 const GITHUB_RELEASE_URL =
-  "https://api.github.com/repos/vectora-company/vectora/releases/latest";
+  "https://api.github.com/repos/vectora-workspace-ai/vectora/releases/latest";
 const RELEASES_PAGE_URL =
-  "https://github.com/vectora-company/vectora/releases/latest";
+  "https://github.com/vectora-workspace-ai/vectora/releases/latest";
 
 const GithubReleaseSchema = z.object({
   tag_name: z.string().min(1),

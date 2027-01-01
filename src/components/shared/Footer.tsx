@@ -58,7 +58,7 @@ export default function Footer() {
               {m.nav_support()}
             </Link>
             <a
-              href="https://github.com/vectora-company/vectora/issues"
+              href="https://github.com/vectora-workspace-ai/vectora/issues"
               target="_blank"
               rel="noopener noreferrer"
               className={linkClass}

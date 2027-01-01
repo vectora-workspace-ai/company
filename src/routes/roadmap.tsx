@@ -42,7 +42,7 @@ function RoadmapPage() {
             Vectora v{release.version}
           </h2>
           <a
-            href="https://github.com/vectora-company/vectora/blob/master/ROADMAP.md"
+            href="https://github.com/vectora-workspace-ai/vectora/blob/master/ROADMAP.md"
             target="_blank"
             rel="noopener noreferrer"
             className="text-sm font-medium text-primary hover:underline"

@@ -87,7 +87,7 @@ function SupportPage() {
 
       <div className="mb-8 mt-10">
         <a
-          href="https://github.com/vectora-company/vectora/issues"
+          href="https://github.com/vectora-workspace-ai/vectora/issues"
           target="_blank"
           rel="noopener noreferrer"
           className="flex w-full items-center justify-between rounded-xl border border-primary/40 bg-primary/10 px-5 py-4 text-start transition-all hover:border-primary/60 hover:bg-primary/15"

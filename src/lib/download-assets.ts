@@ -3,7 +3,7 @@ import type { LatestRelease } from "../hooks/use-latest-version";
 export type OS = "windows" | "macos" | "linux";
 
 const RELEASES_URL =
-  "https://github.com/vectora-company/vectora/releases/latest";
+  "https://github.com/vectora-workspace-ai/vectora/releases/latest";
 
 const LINUX_ARCHES: Record<string, string[]> = {
   x64: ["x86_64", "x64", "amd64"],

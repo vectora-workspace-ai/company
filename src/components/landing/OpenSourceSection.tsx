@@ -8,7 +8,7 @@ export default function OpenSourceSection() {
     {
       Icon: Code2,
       label: m.opensource_repository_link,
-      href: "https://github.com/vectora-company/vectora",
+      href: "https://github.com/vectora-workspace-ai/vectora",
     },
     {
       Icon: BookOpen,
@@ -17,7 +17,7 @@ export default function OpenSourceSection() {
         : m.opensource_releases_link,
       href:
         release?.url ??
-        "https://github.com/vectora-company/vectora/releases/latest",
+        "https://github.com/vectora-workspace-ai/vectora/releases/latest",
     },
     {
       Icon: Sparkles,

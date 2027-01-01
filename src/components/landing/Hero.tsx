@@ -73,7 +73,7 @@ export default function Hero() {
             )}
           </Link>
           <a
-            href="https://github.com/vectora-company/vectora"
+            href="https://github.com/vectora-workspace-ai/vectora"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub Vectora"
